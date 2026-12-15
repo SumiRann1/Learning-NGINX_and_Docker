@@ -1,0 +1,29 @@
+services:
+  library:
+    image: library-backend
+    build: ./backend
+    command: uvicorn app.library_service:lib_app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+
+  dashboard:
+    image: library-backend
+    pull_policy: never
+    command: uvicorn app.dashboard_service:dash_app --host 0.0.0.0 --port 8001
+    environment:
+      LIBRARY_URL: http://library:8000
+    ports:
+      - "8001:8001"
+    depends_on:
+      - library
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx.docker.conf:/etc/nginx/nginx.conf:ro
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - library
+      - dashboard

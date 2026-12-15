@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+nginx-server.pid
+tests/
+pytest.ini
+requirements-dev.txt
