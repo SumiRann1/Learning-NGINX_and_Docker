@@ -3,210 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Library &amp; Dashboard</title>
+  <title>Library Desk</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #0b1220;
-      --border: #334155;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --err: #ef4444;
+      --paper: #f5f1e8;
+      --card: #fbf9f4;
+      --card-active: #fffdf8;
+      --ink: #1c1917;
+      --muted: #6e655c;
+      --rule: #dad2c3;
+      --stamp-ok: #26593f;
+      --stamp-warn: #9a4a2e;
+      --stamp-err: #a12d22;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     main {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
-      display: grid;
-      gap: 1.5rem;
+      padding: 2.5rem 1.5rem 4rem;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 0.25rem 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-    .dot.ok { background: var(--ok); }
-    .dot.err { background: var(--err); }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-
-    .panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    button {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.8rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    button:hover { border-color: var(--accent); }
-    button.active {
-      background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    input[type="number"] {
-      width: 96px;
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
-      font-size: 0.9rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      transition: border-color 0.15s ease;
-    }
-    .card:hover { border-color: var(--accent); }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.4rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .pill {
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .pill.avail { background: rgba(34, 197, 94, 0.15); color: #86efac; }
-    .pill.unavail { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
-
-    .book-title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .book-author {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    pre {
-      margin: 0.75rem 0 0;
-      padding: 0.9rem;
-      border-radius: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    .meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.4rem;
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
     }
 
     .notice {
       display: none;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fecaca;
+      margin-bottom: 1.5rem;
       padding: 0.75rem 1rem;
-      border-radius: 10px;
+      background: #f9ebe8;
+      border: 1px solid #d9a79f;
+      color: var(--stamp-err);
+      font-size: 0.88rem;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.35rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .masthead-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.ok { background: var(--stamp-ok); }
+    .dot.err { background: var(--stamp-err); }
+
+    .ping-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .ping-result {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Buttons & Inputs */
+    button {
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 0.42rem 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--card-active);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    input[type="number"] {
+      width: 74px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: var(--card-active);
+      border: 1px solid var(--rule);
+      padding: 0.4rem 0.55rem;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    /* Two-column Reading Desk */
+    .desk {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .desk {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Minimal underlined filter tabs */
+    .tabs {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .filter-btn {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 0.2rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: transparent;
+    }
+    .filter-btn:hover {
+      background: transparent;
+      color: var(--ink);
+      border-color: transparent;
+    }
+    .filter-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    /* Shelf List */
+    .shelf {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 2.4rem 1fr auto;
+      gap: 0.85rem;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 1rem 0.85rem;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      border-left: 3px solid transparent;
+      background: transparent;
+    }
+    .entry:hover {
+      background: rgba(255, 253, 248, 0.7);
+      border-bottom-color: var(--rule);
+    }
+    .entry.selected {
+      background: var(--card-active);
+      border-left-color: var(--ink);
+    }
+
+    .call-no {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .entry-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .entry-author {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .stamp {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.45rem;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+    .stamp.avail { color: var(--stamp-ok); }
+    .stamp.unavail { color: var(--stamp-warn); }
+    .stamp.err { color: var(--stamp-err); }
+
+    .foot-note {
+      margin: 0.75rem 0 0;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Borrowing Slip (Right Column) */
+    .slip {
+      position: sticky;
+      top: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 4px double var(--ink);
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 2px 0 rgba(28, 25, 23, 0.04);
+    }
+
+    .slip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .lookup-form {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .slip-meta {
+      margin: 0.85rem 0 0;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .slip-title {
+      margin: 0.6rem 0 0.2rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .slip-author {
+      margin: 0 0 1rem;
+      color: var(--muted);
       font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .ledger {
+      margin: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--rule);
+      font-size: 0.86rem;
+    }
+
+    .ledger-row dt {
+      color: var(--muted);
+    }
+
+    .ledger-row dd {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-align: right;
+    }
+
+    .slip-error {
+      margin: 0.85rem 0 0;
+      padding: 0.75rem 0.85rem;
+      border-left: 3px solid var(--stamp-err);
+      background: #f9ebe8;
+      color: var(--stamp-err);
+      font-size: 0.88rem;
+    }
+
+    details {
+      margin-top: 1rem;
+    }
+
+    summary {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    summary:hover { color: var(--ink); }
+
+    pre {
+      margin: 0.65rem 0 0;
+      padding: 0.75rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      color: var(--ink);
     }
   </style>
 </head>
@@ -214,47 +393,58 @@
   <main>
     <div id="file-notice" class="notice">
       Open this page through Nginx (for example <code>http://127.0.0.1:8080/</code>) so
-      <code>/library/</code> and <code>/dashboard/</code> API requests resolve to your FastAPI services.
+      <code>/library/</code> and <code>/dashboard/</code> requests route to your FastAPI services.
     </div>
 
-    <header>
+    <header class="masthead">
       <div>
-        <h1>Library &amp; Dashboard</h1>
-        <p class="subtitle">Served via Nginx proxy (<code>/library/</code> &amp; <code>/dashboard/</code>)</p>
+        <p class="kicker">Index Desk · Nginx Gateway</p>
+        <h1>Library Desk</h1>
       </div>
-      <div class="controls">
-        <span class="badge">
+      <div class="masthead-right">
+        <span class="status-line">
           <span id="health-dot" class="dot"></span>
           <span id="health-text">Checking health...</span>
         </span>
-        <button id="slow-btn" type="button">Test /slow</button>
+        <div class="ping-wrap">
+          <button id="slow-btn" type="button">Ping /slow</button>
+          <span id="slow-result" class="ping-result"></span>
+        </div>
       </div>
     </header>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Catalog (<code>GET /library/books</code>)</h2>
-        <div class="controls" role="group" aria-label="Availability filter">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="true">Available</button>
-          <button type="button" class="filter-btn" data-filter="false">Unavailable</button>
+    <div class="desk">
+      <section aria-label="Book catalog">
+        <div class="section-head">
+          <h2 class="section-title">Catalog Index</h2>
+          <div class="tabs" role="group" aria-label="Availability filter">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="true">Available</button>
+            <button type="button" class="filter-btn" data-filter="false">On Loan</button>
+          </div>
         </div>
-      </div>
-      <div id="books-grid" class="grid"></div>
-      <p id="books-meta" class="meta"></p>
-    </section>
+        <div id="books-list" class="shelf"></div>
+        <p id="books-meta" class="foot-note"></p>
+      </section>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Dashboard Lookup (<code>GET /dashboard/books/{id}</code>)</h2>
-        <form id="lookup-form" class="controls">
-          <input id="book-id-input" type="number" min="1" value="1" aria-label="Book ID" />
-          <button type="submit">Inspect</button>
-        </form>
-      </div>
-      <div id="dashboard-meta" class="meta">Click any book card above or enter an ID (try <code>999</code> for 404).</div>
-      <pre id="dashboard-output">{}</pre>
-    </section>
+      <aside class="slip" aria-label="Borrowing slip inspector">
+        <div class="slip-head">
+          <h2 class="section-title">Borrowing Slip</h2>
+          <form id="lookup-form" class="lookup-form">
+            <input id="book-id-input" type="number" min="1" value="1" aria-label="Book ID" />
+            <button type="submit">Check</button>
+          </form>
+        </div>
+
+        <p id="dashboard-meta" class="slip-meta">Select a book or enter an ID (try 999 for 404).</p>
+        <div id="slip-summary"></div>
+
+        <details>
+          <summary>Inspect raw JSON</summary>
+          <pre id="dashboard-output">{}</pre>
+        </details>
+      </aside>
+    </div>
   </main>
 
   <script>
@@ -264,12 +454,22 @@
 
     const healthDot = document.getElementById("health-dot");
     const healthText = document.getElementById("health-text");
-    const booksGrid = document.getElementById("books-grid");
+    const booksList = document.getElementById("books-list");
     const booksMeta = document.getElementById("books-meta");
     const bookIdInput = document.getElementById("book-id-input");
     const dashboardMeta = document.getElementById("dashboard-meta");
+    const slipSummary = document.getElementById("slip-summary");
     const dashboardOutput = document.getElementById("dashboard-output");
     const slowBtn = document.getElementById("slow-btn");
+    const slowResult = document.getElementById("slow-result");
+
+    let activeBookId = 1;
+
+    function highlightSelected() {
+      document.querySelectorAll(".entry").forEach((el) => {
+        el.classList.toggle("selected", Number(el.dataset.bookId) === Number(activeBookId));
+      });
+    }
 
     async function checkHealth() {
       try {
@@ -285,60 +485,121 @@
 
     async function loadBooks(filter = "all") {
       const query = filter === "all" ? "" : `?available=${filter}`;
-      booksMeta.textContent = "Loading...";
+      booksMeta.textContent = "Loading index...";
       try {
         const res = await fetch(`/library/books${query}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const books = await res.json();
-        booksGrid.innerHTML = "";
+        booksList.innerHTML = "";
 
         if (books.length === 0) {
-          booksMeta.textContent = "No books match this filter.";
+          booksMeta.textContent = "No entries match this filter.";
           return;
         }
 
         for (const book of books) {
-          const card = document.createElement("button");
-          card.type = "button";
-          card.className = "card";
-          card.innerHTML = `
-            <div class="card-top">
-              <span>#${book.id}</span>
-              <span class="pill ${book.available ? "avail" : "unavail"}">
-                ${book.available ? "Available" : "Checked out"}
-              </span>
-            </div>
-            <div class="book-title"></div>
-            <div class="book-author"></div>
-          `;
-          card.querySelector(".book-title").textContent = book.title;
-          card.querySelector(".book-author").textContent = book.author;
-          card.addEventListener("click", () => {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "entry";
+          row.dataset.bookId = book.id;
+
+          const callNo = document.createElement("span");
+          callNo.className = "call-no";
+          callNo.textContent = String(book.id).padStart(2, "0");
+
+          const info = document.createElement("span");
+          const title = document.createElement("div");
+          title.className = "entry-title";
+          title.textContent = book.title;
+          const author = document.createElement("div");
+          author.className = "entry-author";
+          author.textContent = book.author;
+          info.append(title, author);
+
+          const stamp = document.createElement("span");
+          stamp.className = `stamp ${book.available ? "avail" : "unavail"}`;
+          stamp.textContent = book.available ? "In shelf" : "On loan";
+
+          row.append(callNo, info, stamp);
+          row.addEventListener("click", () => {
             bookIdInput.value = book.id;
             inspectBook(book.id);
           });
-          booksGrid.appendChild(card);
+          booksList.appendChild(row);
         }
 
+        highlightSelected();
         const upstream = res.headers.get("X-Upstream-Server");
-        booksMeta.textContent = `Showing ${books.length} book(s)` + (upstream ? ` · upstream ${upstream}` : "");
+        booksMeta.textContent = `${books.length} entry(s)` + (upstream ? ` · upstream ${upstream}` : "");
       } catch (err) {
-        booksGrid.innerHTML = "";
-        booksMeta.textContent = `Failed to load books (${err.message})`;
+        booksList.innerHTML = "";
+        booksMeta.textContent = `Could not load catalog (${err.message})`;
       }
     }
 
+    function renderSlipError(message) {
+      slipSummary.innerHTML = "";
+      const box = document.createElement("div");
+      box.className = "slip-error";
+      box.textContent = message;
+      slipSummary.appendChild(box);
+    }
+
+    function renderSlipBook(data) {
+      slipSummary.innerHTML = "";
+
+      const title = document.createElement("h3");
+      title.className = "slip-title";
+      title.textContent = data.book.title;
+
+      const author = document.createElement("p");
+      author.className = "slip-author";
+      author.textContent = `by ${data.book.author}`;
+
+      const ledger = document.createElement("dl");
+      ledger.className = "ledger";
+
+      const rows = [
+        ["Catalog ID", `#${String(data.book.id).padStart(2, "0")}`],
+        ["Borrowing Status", data.can_borrow ? "Ready to borrow" : "Currently on loan"],
+        ["Source", data.source],
+      ];
+
+      for (const [label, value] of rows) {
+        const row = document.createElement("div");
+        row.className = "ledger-row";
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        dd.textContent = value;
+        row.append(dt, dd);
+        ledger.appendChild(row);
+      }
+
+      slipSummary.append(title, author, ledger);
+    }
+
     async function inspectBook(bookId) {
-      dashboardMeta.textContent = `Fetching /dashboard/books/${bookId}...`;
+      activeBookId = Number(bookId);
+      highlightSelected();
+      dashboardMeta.textContent = `Checking /dashboard/books/${bookId}...`;
+
       try {
         const res = await fetch(`/dashboard/books/${bookId}`);
         const data = await res.json();
         const upstream = res.headers.get("X-Upstream-Server");
         dashboardMeta.textContent = `HTTP ${res.status}` + (upstream ? ` · upstream ${upstream}` : "");
         dashboardOutput.textContent = JSON.stringify(data, null, 2);
+
+        if (!res.ok) {
+          renderSlipError(data.detail || `Dashboard returned HTTP ${res.status}`);
+          return;
+        }
+        renderSlipBook(data);
       } catch (err) {
-        dashboardMeta.textContent = `Request failed (${err.message})`;
+        dashboardMeta.textContent = `Request failed`;
         dashboardOutput.textContent = "{}";
+        renderSlipError(`Network error: ${err.message}`);
       }
     }
 
@@ -357,19 +618,18 @@
 
     slowBtn.addEventListener("click", async () => {
       slowBtn.disabled = true;
-      slowBtn.textContent = "Waiting (~1s)...";
+      slowBtn.textContent = "Pinging...";
+      slowResult.textContent = "";
       const start = performance.now();
       try {
         const res = await fetch("/library/slow");
-        const data = await res.json();
         const ms = Math.round(performance.now() - start);
-        dashboardMeta.textContent = `GET /library/slow -> HTTP ${res.status} in ${ms} ms`;
-        dashboardOutput.textContent = JSON.stringify(data, null, 2);
+        slowResult.textContent = `${ms} ms · HTTP ${res.status}`;
       } catch (err) {
-        dashboardMeta.textContent = `/library/slow failed (${err.message})`;
+        slowResult.textContent = `failed (${err.message})`;
       } finally {
         slowBtn.disabled = false;
-        slowBtn.textContent = "Test /slow";
+        slowBtn.textContent = "Ping /slow";
       }
     });
 
