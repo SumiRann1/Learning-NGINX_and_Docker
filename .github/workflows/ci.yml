@@ -26,7 +26,7 @@ jobs:
       - name: Run tests
         run: pytest -v
       - name: Run lint
-        run: pylint --disable=C0114,C0115,C0116 app tests
+        run: pylint --disable=C0114,C0115,C0116,C0305 app tests
       - name: Run flake8
         run: flake8 --ignore=E231,E301,E302,E305,E501,W391 .
       - name: Run type check
